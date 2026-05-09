@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alisal Egg Global Services | Fresh Eggs. Trusted Supply. Reliable Distribution.</title>
+  <meta name="description" content="Alisal Egg Global Services is a premier wholesale egg supplier and poultry logistics company delivering fresh, hygienic eggs to hotels, restaurants, supermarkets, and businesses worldwide." />
+  <meta name="keywords" content="wholesale eggs, egg supplier, bulk egg distribution, poultry logistics, fresh eggs, farm eggs, hotel egg supply, restaurant eggs, supermarket eggs" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       CSS RESET & VARIABLES
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:    #E8650A;
+      --orange-lt: #F5892E;
+      --gold:      #D4A017;
+      --green:     #1A4D2E;
+      --green-lt:  #2A6B42;
+      --green-pale:#EAF2EC;
+      --white:     #FFFFFF;
+      --off-white: #FAFAF8;
+      --gray:      #F2F2EE;
+      --gray-mid:  #9A9A8E;
+      --ink:       #111110;
+      --ink-lt:    #333330;
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+
+      --shadow-sm:  0 2px 12px rgba(0,0,0,.08);
+      --shadow-md:  0 6px 30px rgba(0,0,0,.12);
+      --shadow-lg:  0 16px 60px rgba(0,0,0,.16);
+
+      --radius:    14px;
+      --radius-sm: 8px;
+
+      --ease: cubic-bezier(.25,.8,.25,1);
+      --ease-out: cubic-bezier(0,.6,.4,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--ff-body);
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img { display: block; max-width: 100%; }
+    a  { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================================
+       PRELOADER
+    ============================================ */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+      transition: opacity .6s var(--ease), visibility .6s;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .pre-logo {
+      font-family: var(--ff-display);
+      color: var(--white);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp .6s .3s var(--ease-out) forwards;
+    }
+    .pre-logo span { color: var(--orange-lt); }
+
+    .pre-bar {
+      width: 220px; height: 3px;
+      background: rgba(255,255,255,.15);
+      border-radius: 99px; overflow: hidden;
+    }
+    .pre-bar-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      border-radius: 99px;
+      animation: fillBar 1.8s .5s var(--ease) forwards;
+    }
+    @keyframes fillBar { to { width: 100%; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ============================================
+       NAVBAR
+    ============================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      background: transparent;
+      transition: background .4s, box-shadow .4s, height .3s;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px rgba(0,0,0,.09);
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: color .4s;
+      line-height: 1.3;
+      max-width: 200px;
+    }
+    .nav-logo .accent { color: var(--orange-lt); }
+    #navbar.scrolled .nav-logo { color: var(--green); }
+
+    .nav-links {
+      display: flex; gap: 2rem; align-items: center;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.88);
+      letter-spacing: .3px;
+      position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 100%;
+      height: 2px; background: var(--orange-lt);
+      transition: right .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { right: 0; }
+    #navbar.scrolled .nav-links a { color: var(--ink-lt); }
+    #navbar.scrolled .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: .5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background .3s, transform .2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--green) !important; transform: translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s, background .4s;
+    }
+    #navbar.scrolled .hamburger span { background: var(--ink); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0; z-index: 899;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem 5% 2rem;
+      flex-direction: column; gap: 1.1rem;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: opacity .3s, transform .3s;
+    }
+    .mobile-menu.open { opacity: 1; transform: none; }
+    .mobile-menu a {
+      font-size: 1rem; font-weight: 500;
+      color: var(--ink-lt); padding: .3rem 0;
+      border-bottom: 1px solid var(--gray);
+    }
+    .mobile-menu a:last-child { border: none; }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: linear-gradient(155deg, #0D2E1A 0%, #1A4D2E 45%, #2A3A1A 100%);
+    }
+
+    /* Texture overlay */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Decorative arcs */
+    .hero-arc {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .hero-arc-1 { width: 800px; height: 800px; top: -200px; right: -200px; }
+    .hero-arc-2 { width: 500px; height: 500px; bottom: -100px; left: -100px; }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 140px 5% 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(232,101,10,.15);
+      border: 1px solid rgba(232,101,10,.35);
+      color: var(--orange-lt);
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 50px;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .7s .2s both;
+    }
+    .hero-badge::before { content: '🥚'; font-size: .9rem; }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+      animation: fadeUp .7s .35s both;
+    }
+    .hero-title .line-accent { color: var(--orange-lt); }
+    .hero-title .line-gold  { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.72);
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+      animation: fadeUp .7s .5s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .65s both;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600; font-size: .95rem;
+      border: 2px solid var(--orange);
+      cursor: pointer;
+      transition: background .3s, transform .2s, box-shadow .3s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: #c9570a; border-color: #c9570a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,101,10,.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600; font-size: .95rem;
+      border: 2px solid rgba(255,255,255,.35);
+      cursor: pointer;
+      transition: border-color .3s, background .3s, transform .2s;
+      white-space: nowrap;
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 3rem;
+      animation: fadeUp .7s .8s both;
+    }
+    .hero-stat-val {
+      font-family: var(--ff-display);
+      font-size: 1.9rem; font-weight: 700;
+      color: var(--orange-lt);
+    }
+    .hero-stat-label {
+      font-size: .78rem; color: rgba(255,255,255,.55);
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+
+    /* Egg illustration column */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeUp .7s .4s both;
+    }
+
+    .egg-showcase {
+      position: relative;
+      width: 340px; height: 400px;
+    }
+
+    /* Glowing disc */
+    .egg-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,101,10,.22) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      animation: pulse 4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+      50%       { transform: translate(-50%,-50%) scale(1.12); opacity: .7; }
+    }
+
+    /* SVG eggs */
+    .egg-svg {
+      position: absolute;
+      animation: floatY 5s ease-in-out infinite;
+    }
+    .egg-svg-main { width: 160px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 5s; }
+    .egg-svg-sm1  { width: 90px;  top: 15%; left: 10%; animation-duration: 6s; animation-delay: -.5s; }
+    .egg-svg-sm2  { width: 75px;  bottom: 15%; right: 8%; animation-duration: 4.5s; animation-delay: -1s; }
+    .egg-svg-sm3  { width: 60px;  top: 20%; right: 5%; animation-duration: 7s; animation-delay: -2s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    .egg-svg-main { animation: floatYCenter 5s ease-in-out infinite; }
+    @keyframes floatYCenter {
+      0%, 100% { transform: translate(-50%,-50%) translateY(0); }
+      50%       { transform: translate(-50%,-50%) translateY(-18px); }
+    }
+
+    /* Floating label badges on hero */
+    .hero-label {
+      position: absolute;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      padding: .6rem 1rem;
+      color: var(--white);
+      font-size: .78rem; font-weight: 600;
+      white-space: nowrap;
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .hero-label-1 { bottom: 10%; left: -10%; animation-delay: -1s; }
+    .hero-label-2 { top: 10%;  right: -8%;  animation-delay: -3s; animation-duration: 7s; }
+    .hero-label .hl-icon { margin-right: .4rem; }
+
+    /* ============================================
+       SECTION COMMONS
+    ============================================ */
+    section { position: relative; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: .7rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: .9rem;
+    }
+    .section-title span { color: var(--green); }
+
+    .section-sub {
+      color: var(--gray-mid);
+      max-width: 560px;
+      font-size: 1rem;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ============================================
+       TRUST BAND
+    ============================================ */
+    #trust-band {
+      background: var(--green);
+      padding: .9rem 5%;
+      overflow: hidden;
+    }
+    .trust-scroll {
+      display: flex; gap: 3rem; align-items: center;
+      white-space: nowrap;
+      animation: scrollBand 28s linear infinite;
+    }
+    @keyframes scrollBand {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.85);
+      font-size: .82rem; font-weight: 500;
+    }
+    .trust-item .ti-dot {
+      width: 6px; height: 6px;
+      background: var(--orange-lt);
+      border-radius: 50%;
+    }
+
+    /* ============================================
+       ABOUT
+    ============================================ */
+    #about {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img {
+      width: 100%; border-radius: 20px;
+      overflow: hidden; aspect-ratio: 4/5;
+    }
+    .about-img img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* Fallback: illustrated egg pattern for about image */
+    .about-img-fallback {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1A4D2E 0%, #2A6B42 50%, #1A4D2E 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .about-img-fallback .big-egg-icon {
+      font-size: 7rem;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.4));
+      animation: floatY 5s ease-in-out infinite;
+    }
+    .about-img-fallback p {
+      color: rgba(255,255,255,.7);
+      font-size: .9rem; text-align: center;
+      padding: 0 2rem;
+    }
+
+    .about-badge-float {
+      position: absolute;
+      right: -24px; bottom: 40px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1rem 1.3rem;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .about-badge-float .abf-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .about-badge-float .abf-num {
+      font-family: var(--ff-display);
+      font-size: 1.5rem; font-weight: 700; color: var(--green);
+    }
+    .about-badge-float .abf-label { font-size: .75rem; color: var(--gray-mid); }
+
+    .cert-strip {
+      position: absolute; left: -20px; top: 30px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: .5rem .8rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .about-text .section-sub { margin-bottom: 2rem; max-width: 100%; }
+
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .about-feat {
+      display: flex; align-items: flex-start; gap: .7rem;
+    }
+    .about-feat .af-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0; margin-top: .1rem;
+    }
+    .about-feat .af-title {
+      font-weight: 600; font-size: .88rem;
+      color: var(--ink); margin-bottom: .2rem;
+    }
+    .about-feat .af-desc {
+      font-size: .8rem; color: var(--gray-mid); line-height: 1.5;
+    }
+
+    /* ============================================
+       SERVICES
+    ============================================ */
+    #services {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .services-header { text-align: center; margin-bottom: 3.5rem; }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--off-white);
+      border: 1px solid #EDEDE8;
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      transition: transform .3s var(--ease), box-shadow .3s, border-color .3s, background .3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--green-pale);
+      background: var(--white);
+    }
+    .service-card:hover .sc-icon { background: var(--green); color: var(--white); }
+
+    .sc-icon {
+      width: 54px; height: 54px;
+      border-radius: 12px;
+      background: var(--green-pale);
+      color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      transition: background .3s, color .3s;
+    }
+    .sc-title {
+      font-family: var(--ff-display);
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--ink); margin-bottom: .6rem;
+    }
+    .sc-desc {
+      font-size: .875rem; color: var(--gray-mid); line-height: 1.65;
+    }
+    .sc-link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      margin-top: 1.2rem;
+      font-size: .82rem; font-weight: 600;
+      color: var(--green);
+      transition: gap .2s;
+    }
+    .service-card:hover .sc-link { gap: .7rem; }
+
+    /* ============================================
+       PRODUCTS
+    ============================================ */
+    #products {
+      padding: 100px 0;
+      background: var(--green);
+      overflow: hidden;
+    }
+    #products .section-title { color: var(--white); }
+    #products .section-tag   { color: var(--gold); }
+    #products .section-sub   { color: rgba(255,255,255,.65); }
+    .products-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .3s, background .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,.13);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+
+    .product-img {
+      aspect-ratio: 4/3;
+      background: rgba(0,0,0,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Illustrated product images using CSS + emoji */
+    .product-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.3));
+    }
+
+    .product-img .prod-emoji {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.3));
+      z-index: 1;
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    .product-label {
+      position: absolute; bottom: 10px; left: 10px; z-index: 2;
+      background: var(--orange);
+      color: var(--white);
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .8px; text-transform: uppercase;
+      padding: .25rem .6rem; border-radius: 4px;
+    }
+
+    .product-body {
+      padding: 1.2rem;
+    }
+    .product-name {
+      font-family: var(--ff-display);
+      font-size: 1rem; font-weight: 700;
+      color: var(--white); margin-bottom: .4rem;
+    }
+    .product-desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.55;
+    }
+
+    /* ============================================
+       WHY CHOOSE US
+    ============================================ */
+    #why {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    .why-features {
+      display: flex; flex-direction: column; gap: 1.4rem;
+    }
+    .why-feat {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--white);
+      border: 1px solid #EDEDE8;
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .why-feat:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+    .wf-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), var(--green-lt));
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .wf-title { font-weight: 700; font-size: .92rem; margin-bottom: .25rem; }
+    .wf-desc  { font-size: .82rem; color: var(--gray-mid); line-height: 1.55; }
+
+    .why-stats {
+      display: flex; flex-direction: column; gap: 2rem;
+    }
+    .why-stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .wsc-number {
+      font-family: var(--ff-display);
+      font-size: 3.2rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .wsc-label {
+      font-size: .85rem; color: var(--gray-mid);
+      font-weight: 500; margin-top: .3rem;
+    }
+    .wsc-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .wsc-mini {
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      padding: 1.3rem;
+      text-align: center;
+    }
+    .wsc-mini .wsc-number { font-size: 2rem; }
+
+    /* ============================================
+       CTA BAND
+    ============================================ */
+    #cta-band {
+      padding: 70px 5%;
+      background: linear-gradient(135deg, var(--orange) 0%, #C44E06 100%);
+      text-align: center;
+    }
+    .cta-band-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: .7rem;
+    }
+    .cta-band-sub {
+      color: rgba(255,255,255,.8);
+      font-size: 1rem; margin-bottom: 2rem;
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--orange);
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: .95rem;
+      border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .3s;
+      display: inline-block;
+    }
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+
+    /* ============================================
+       TESTIMONIALS
+    ============================================ */
+    #testimonials {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+    .testimonials-header .section-sub { margin: 0 auto; }
+
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--off-white);
+      border: 1px solid #EDEDE8;
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .testi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .testi-card::before {
+      content: '"';
+      position: absolute; top: 12px; left: 18px;
+      font-family: var(--ff-display);
+      font-size: 5rem; font-weight: 900;
+      color: var(--orange); opacity: .15;
+      line-height: 1;
+    }
+
+    .testi-stars {
+      display: flex; gap: .2rem; margin-bottom: 1rem;
+    }
+    .testi-stars span { color: var(--gold); font-size: 1rem; }
+
+    .testi-text {
+      font-size: .9rem; color: var(--ink-lt);
+      line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--orange-lt));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: .95rem;
+    }
+    .testi-name  { font-weight: 700; font-size: .88rem; }
+    .testi-role  { font-size: .77rem; color: var(--gray-mid); }
+
+    /* ============================================
+       GALLERY
+    ============================================ */
+    #gallery {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(5) { /* normal */ }
+
+    .gallery-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s var(--ease);
+    }
+    .gallery-item:hover .gallery-inner img { transform: scale(1.07); }
+
+    /* CSS illustrated gallery for fallback */
+    .gal-fallback {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    .gal-f-1 { background: linear-gradient(135deg, #2c5e2e, #3d7a40); }
+    .gal-f-2 { background: linear-gradient(135deg, #8b4513, #b8600e); }
+    .gal-f-3 { background: linear-gradient(135deg, #c8831a, #e8a020); }
+    .gal-f-4 { background: linear-gradient(135deg, #1a4d2e, #2a6b42); }
+    .gal-f-5 { background: linear-gradient(135deg, #c44e06, #e8650a); }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 60%);
+      display: flex; align-items: flex-end; padding: 1.2rem;
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-caption { color: var(--white); font-size: .82rem; font-weight: 600; }
+
+    /* ============================================
+       CONTACT
+    ============================================ */
+    #contact {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 5rem; align-items: start;
+    }
+
+    .contact-info .section-sub { margin-bottom: 2.5rem; }
+
+    .contact-details {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+    .cd-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .cd-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: var(--green-pale);
+      color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .cd-label { font-size: .75rem; color: var(--gray-mid); margin-bottom: .2rem; }
+    .cd-value { font-weight: 600; font-size: .92rem; color: var(--ink); }
+
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: #25D366;
+      color: var(--white);
+      padding: .85rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: .9rem;
+      transition: transform .2s, box-shadow .3s;
+    }
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.4); }
+
+    /* Map placeholder */
+    .map-placeholder {
+      margin-top: 1.5rem;
+      height: 170px;
+      background: var(--green-pale);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      gap: .5rem;
+      color: var(--green); font-size: .88rem; font-weight: 500;
+      border: 1px dashed rgba(42,107,66,.3);
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--off-white);
+      border: 1px solid #EDEDE8;
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: var(--ff-display);
+      font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex; flex-direction: column; gap: .4rem;
+      margin-bottom: 1rem;
+    }
+    .form-group.two-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .form-group.two-col .form-group { margin: 0; }
+
+    .form-group label {
+      font-size: .8rem; font-weight: 600;
+      color: var(--ink-lt); letter-spacing: .3px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: .8rem 1rem;
+      border: 1.5px solid #DEDEDA;
+      border-radius: var(--radius-sm);
+      font-family: var(--ff-body);
+      font-size: .9rem; color: var(--ink);
+      background: var(--white);
+      outline: none;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26,77,46,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      background: var(--green);
+      color: var(--white);
+      padding: .9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: .95rem;
+      border: none; cursor: pointer; width: 100%;
+      transition: background .3s, transform .2s;
+      margin-top: .5rem;
+    }
+    .form-submit:hover { background: var(--orange); transform: translateY(-2px); }
+
+    .form-success {
+      display: none;
+      background: var(--green-pale);
+      border: 1px solid rgba(26,77,46,.2);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      color: var(--green); font-size: .88rem; font-weight: 500;
+      text-align: center; margin-top: 1rem;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    #footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.7);
+    }
+    .footer-main {
+      padding: 70px 5% 50px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+    }
+
+    .footer-brand .footer-logo {
+      font-family: var(--ff-display);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--white); margin-bottom: .8rem;
+    }
+    .footer-brand .footer-logo span { color: var(--orange-lt); }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; margin-bottom: 1.2rem; }
+
+    .footer-social { display: flex; gap: .6rem; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: rgba(255,255,255,.6);
+      transition: background .3s, color .3s, border-color .3s;
+    }
+    .social-icon:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .footer-col h4 {
+      font-size: .88rem; font-weight: 700;
+      color: var(--white); letter-spacing: .5px;
+      margin-bottom: 1.2rem; text-transform: uppercase;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .6rem; }
+    .footer-col ul a {
+      font-size: .84rem; color: rgba(255,255,255,.55);
+      transition: color .3s;
+    }
+    .footer-col ul a:hover { color: var(--orange-lt); }
+
+    .footer-newsletter h4 {
+      font-size: .88rem; font-weight: 700;
+      color: var(--white); letter-spacing: .5px;
+      margin-bottom: .5rem; text-transform: uppercase;
+    }
+    .footer-newsletter p { font-size: .82rem; margin-bottom: 1rem; }
+    .newsletter-form { display: flex; gap: .5rem; }
+    .newsletter-form input {
+      flex: 1; padding: .65rem 1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--white); font-size: .85rem;
+      font-family: var(--ff-body); outline: none;
+      transition: border-color .3s;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,.3); }
+    .newsletter-form input:focus { border-color: var(--orange); }
+    .newsletter-form button {
+      background: var(--orange); color: var(--white);
+      border: none; cursor: pointer;
+      padding: .65rem 1.2rem; border-radius: 50px;
+      font-weight: 700; font-size: .82rem;
+      transition: background .3s;
+    }
+    .newsletter-form button:hover { background: var(--green); }
+
+    .footer-bottom {
+      padding: 1.2rem 5%;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .5rem;
+    }
+    .footer-bottom p { font-size: .8rem; }
+    .footer-bottom .badges {
+      display: flex; gap: .8rem;
+    }
+    .badge-item {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 4px;
+      padding: .25rem .6rem;
+      font-size: .7rem; font-weight: 600;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase; letter-spacing: .8px;
+    }
+
+    /* ============================================
+       FLOATING BUTTONS
+    ============================================ */
+    #whatsapp-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 800;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366;
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+      text-decoration: none;
+    }
+    #whatsapp-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 32px rgba(37,211,102,.6);
+    }
+
+    #back-to-top {
+      position: fixed; bottom: 95px; right: 28px; z-index: 800;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--white);
+      border: 2px solid #EDEDE8;
+      color: var(--ink); font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .3s;
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: all; }
+    #back-to-top:hover { transform: translateY(-3px); }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 1024px) {
+      .hero-inner       { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub         { margin: 0 auto 2.2rem; }
+      .hero-btns        { justify-content: center; }
+      .hero-stats       { justify-content: center; }
+      .hero-visual      { display: none; }
+      .services-grid    { grid-template-columns: 1fr 1fr; }
+      .products-grid    { grid-template-columns: 1fr 1fr; }
+      .testi-grid       { grid-template-columns: 1fr 1fr; }
+      .about-grid       { grid-template-columns: 1fr; }
+      .about-visual     { order: -1; }
+      .about-badge-float { right: 0; }
+      .why-grid         { grid-template-columns: 1fr; }
+      .contact-grid     { grid-template-columns: 1fr; }
+      .footer-main      { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid    { grid-template-columns: 1fr; }
+      .gallery-grid  {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:first-child { grid-row: auto; }
+      .footer-main   { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .wsc-grid      { grid-template-columns: 1fr 1fr; }
+      .form-group.two-col { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .gallery-grid  { grid-template-columns: 1fr; }
+      .hero-stats    { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       PRELOADER
+  ============================================ -->
+  <div id="preloader">
+    <div class="pre-logo">Alisal Egg <span>Global Services</span></div>
+    <div class="pre-bar"><div class="pre-bar-fill"></div></div>
+  </div>
+
+  <!-- ============================================
+       NAVBAR
+  ============================================ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-logo">Alisal Egg <span class="accent">Global Services</span></div>
+    <ul class="nav-links" role="list">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation">
+    <a href="#hero"         onclick="closeMobile()">Home</a>
+    <a href="#about"        onclick="closeMobile()">About</a>
+    <a href="#services"     onclick="closeMobile()">Services</a>
+    <a href="#products"     onclick="closeMobile()">Products</a>
+    <a href="#why"          onclick="closeMobile()">Why Choose Us</a>
+    <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+    <a href="#contact"      onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section id="hero" aria-label="Hero section">
+    <div class="hero-arc hero-arc-1"></div>
+    <div class="hero-arc hero-arc-2"></div>
+
+    <div class="hero-inner">
+      <!-- Left content -->
+      <div class="hero-content">
+        <div class="hero-badge">Fresh &amp; Certified Eggs Since 2021</div>
+        <h1 class="hero-title">
+          <span class="line-accent">Fresh Eggs.</span><br>
+          <span>Trusted Supply.</span><br>
+          <span class="line-gold">Reliable Distribution.</span>
+        </h1>
+        <p class="hero-sub">
+          Your premier wholesale egg supplier and poultry logistics partner — delivering freshness, quality, and reliability to hotels, restaurants, supermarkets, and businesses across the nation.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Order Now</a>
+          <a href="#contact" class="btn-outline">Contact Us</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val" data-count="10000">0</div>
+            <div class="hero-stat-label">Deliveries Made</div>
+          </div>
+          <div>
+            <div class="hero-stat-val" data-count="500">0</div>
+            <div class="hero-stat-label">Business Clients</div>
+          </div>
+          <div>
+            <div class="hero-stat-val" data-count="99">0</div>
+            <div class="hero-stat-label">% Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="egg-showcase">
+          <div class="egg-glow"></div>
+
+          <!-- Main egg SVG -->
+          <svg class="egg-svg egg-svg-main" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="eg-main" cx="38%" cy="35%">
+                <stop offset="0%"   stop-color="#FDE8C8"/>
+                <stop offset="45%"  stop-color="#F5B96E"/>
+                <stop offset="100%" stop-color="#C87420"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="80" cy="108" rx="62" ry="82" fill="url(#eg-main)" filter="url(#shadow)"/>
+            <defs>
+              <filter id="shadow">
+                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#00000044"/>
+              </filter>
+            </defs>
+            <ellipse cx="64" cy="78" rx="14" ry="9" fill="rgba(255,255,255,.25)" transform="rotate(-30,64,78)"/>
+          </svg>
+
+          <!-- Small egg 1 -->
+          <svg class="egg-svg egg-svg-sm1" viewBox="0 0 100 125" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="eg-sm1" cx="38%" cy="35%">
+                <stop offset="0%"   stop-color="#FFF3E0"/>
+                <stop offset="100%" stop-color="#E8A030"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="68" rx="38" ry="52" fill="url(#eg-sm1)" opacity=".9"/>
+          </svg>
+
+          <!-- Small egg 2 -->
+          <svg class="egg-svg egg-svg-sm2" viewBox="0 0 100 125" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="eg-sm2" cx="38%" cy="35%">
+                <stop offset="0%"   stop-color="#FDE8C8"/>
+                <stop offset="100%" stop-color="#B86010"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="68" rx="38" ry="52" fill="url(#eg-sm2)" opacity=".85"/>
+          </svg>
+
+          <!-- Small egg 3 -->
+          <svg class="egg-svg egg-svg-sm3" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="eg-sm3" cx="38%" cy="35%">
+                <stop offset="0%"   stop-color="#FFF8EE"/>
+                <stop offset="100%" stop-color="#D4921A"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="40" cy="55" rx="30" ry="42" fill="url(#eg-sm3)" opacity=".8"/>
+          </svg>
+
+          <!-- Floating labels -->
+          <div class="hero-label hero-label-1"><span class="hl-icon">🚚</span> Fast Delivery</div>
+          <div class="hero-label hero-label-2"><span class="hl-icon">✅</span> 100% Fresh &amp; Hygienic</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Down arrow -->
+    <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);animation:floatY 2s ease-in-out infinite;z-index:2;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TRUST BAND
+  ============================================ -->
+  <div id="trust-band" aria-label="Trust indicators">
+    <div class="trust-scroll">
+      <!-- Doubled for seamless loop -->
+      <div class="trust-item"><span class="ti-dot"></span> Farm Fresh Quality Guaranteed</div>
+      <div class="trust-item"><span class="ti-dot"></span> Hygienic Packaging Standards</div>
+      <div class="trust-item"><span class="ti-dot"></span> Nationwide Delivery Network</div>
+      <div class="trust-item"><span class="ti-dot"></span> Hotel &amp; Restaurant Ready</div>
+      <div class="trust-item"><span class="ti-dot"></span> Certified Poultry Operations</div>
+      <div class="trust-item"><span class="ti-dot"></span> Bulk &amp; Wholesale Pricing</div>
+      <div class="trust-item"><span class="ti-dot"></span> 10,000+ Successful Deliveries</div>
+      <div class="trust-item"><span class="ti-dot"></span> 500+ Trusted Business Clients</div>
+      <div class="trust-item"><span class="ti-dot"></span> Farm Fresh Quality Guaranteed</div>
+      <div class="trust-item"><span class="ti-dot"></span> Hygienic Packaging Standards</div>
+      <div class="trust-item"><span class="ti-dot"></span> Nationwide Delivery Network</div>
+      <div class="trust-item"><span class="ti-dot"></span> Hotel &amp; Restaurant Ready</div>
+      <div class="trust-item"><span class="ti-dot"></span> Certified Poultry Operations</div>
+      <div class="trust-item"><span class="ti-dot"></span> Bulk &amp; Wholesale Pricing</div>
+      <div class="trust-item"><span class="ti-dot"></span> 10,000+ Successful Deliveries</div>
+      <div class="trust-item"><span class="ti-dot"></span> 500+ Trusted Business Clients</div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ABOUT
+  ============================================ -->
+  <section id="about" aria-label="About Alisal Egg Global Services">
+    <div class="section-inner">
+      <div class="about-grid">
+
+        <!-- Visual -->
+        <div class="about-visual reveal">
+          <div class="about-img">
+            <div class="about-img-fallback">
+              <div class="big-egg-icon">🥚</div>
+              <p>Farm-fresh eggs sourced from our trusted network of certified poultry farms</p>
+            </div>
+          </div>
+          <div class="cert-strip">Fresh &amp; Certified</div>
+          <div class="about-badge-float">
+            <div class="abf-icon">🏆</div>
+            <div>
+              <div class="abf-num">5+</div>
+              <div class="abf-label">Years of Excellence</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text">
+          <div class="reveal">
+            <p class="section-tag">Who We Are</p>
+            <h2 class="section-title">Built on Freshness, <span>Driven by Trust</span></h2>
+            <p class="section-sub">
+              Alisal Egg Global Services is a leading wholesale egg supplier and poultry logistics company committed to delivering the freshest, highest-quality eggs to businesses of all sizes. Since our founding, we have built a reputation for reliability, consistency, and unmatched customer service.
+            </p>
+          </div>
+
+          <div class="about-features reveal reveal-delay-2">
+            <div class="about-feat">
+              <div class="af-icon">🐔</div>
+              <div>
+                <div class="af-title">Farm-Direct Sourcing</div>
+                <div class="af-desc">We partner directly with certified poultry farms to ensure maximum freshness at every stage.</div>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="af-icon">📦</div>
+              <div>
+                <div class="af-title">Hygienic Packaging</div>
+                <div class="af-desc">All products are packed under strict hygiene protocols to maintain quality and safety.</div>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="af-icon">🚛</div>
+              <div>
+                <div class="af-title">Fast Distribution</div>
+                <div class="af-desc">Our fleet ensures timely deliveries across the country — from farms to your doorstep.</div>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="af-icon">🤝</div>
+              <div>
+                <div class="af-title">Customer Satisfaction</div>
+                <div class="af-desc">99% satisfaction rate backed by responsive support and flexible supply agreements.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-3">
+            <a href="#contact" class="btn-primary" style="display:inline-block;">Get in Touch</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICES
+  ============================================ -->
+  <section id="services" aria-label="Our services">
+    <div class="section-inner">
+      <div class="services-header reveal">
+        <p class="section-tag">What We Offer</p>
+        <h2 class="section-title">Comprehensive <span>Egg Supply Solutions</span></h2>
+        <p class="section-sub">From wholesale distribution to specialised hotel and supermarket supply — we have a service tailored for every business need.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="sc-icon">🥚</div>
+          <div class="sc-title">Wholesale Egg Supply</div>
+          <p class="sc-desc">High-volume wholesale egg supply at competitive prices. We cater to businesses needing consistent, bulk quantities of fresh eggs delivered on schedule.</p>
+          <div class="sc-link">Learn More <span>→</span></div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="sc-icon">🏪</div>
+          <div class="sc-title">Retail Distribution</div>
+          <p class="sc-desc">Structured retail supply chains designed for shops, markets, and convenience stores. Reliable weekly deliveries with flexible packaging options.</p>
+          <div class="sc-link">Learn More <span>→</span></div>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="sc-icon">🚚</div>
+          <div class="sc-title">Poultry Product Delivery</div>
+          <p class="sc-desc">End-to-end delivery logistics for poultry products — eggs and beyond. Temperature-managed transport ensuring product integrity on arrival.</p>
+          <div class="sc-link">Learn More <span>→</span></div>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="sc-icon">🍳</div>
+          <div class="sc-title">Hotel &amp; Restaurant Supply</div>
+          <p class="sc-desc">Tailored supply plans for the hospitality sector. Daily deliveries, custom order sizes, and priority freshness guarantees for kitchen operations.</p>
+          <div class="sc-link">Learn More <span>→</span></div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="sc-icon">🛒</div>
+          <div class="sc-title">Supermarket Supply</div>
+          <p class="sc-desc">Professional shelf-ready supply for supermarkets and hypermarkets. We handle branded packaging, labelling, and scheduled restocking programs.</p>
+          <div class="sc-link">Learn More <span>→</span></div>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="sc-icon">🗺️</div>
+          <div class="sc-title">Nationwide Logistics</div>
+          <p class="sc-desc">Our logistics network spans the entire country — ensuring no market goes unserved. Real-time tracking and dedicated account management included.</p>
+          <div class="sc-link">Learn More <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRODUCTS
+  ============================================ -->
+  <section id="products" aria-label="Our products">
+    <div class="section-inner">
+      <div class="products-header reveal">
+        <p class="section-tag">What We Supply</p>
+        <h2 class="section-title">Our <span style="color:var(--gold);">Premium Products</span></h2>
+        <p class="section-sub">Every product handled with care, packed hygienically, and delivered fresh to your premises.</p>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-img gal-f-1">
+            <div class="prod-emoji">🥚</div>
+            <div class="product-label">Bestseller</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Farm Fresh White Eggs</div>
+            <p class="product-desc">Grade-A white eggs sourced from cage-free farms. Available in crates of 30, 90, and 360 units.</p>
+          </div>
+        </div>
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-img gal-f-2">
+            <div class="prod-emoji">🍳</div>
+            <div class="product-label">Premium</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Free-Range Brown Eggs</div>
+            <p class="product-desc">Rich in nutrients and flavour. Preferred by top restaurants and gourmet kitchens for superior taste.</p>
+          </div>
+        </div>
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-img gal-f-3">
+            <div class="prod-emoji">📦</div>
+            <div class="product-label">Bulk</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Bulk Supply Crates</div>
+            <p class="product-desc">Large-volume crates ideal for supermarkets and wholesalers. Stackable, sturdy, and tamper-evident.</p>
+          </div>
+        </div>
+        <div class="product-card reveal reveal-delay-4">
+          <div class="product-img gal-f-4">
+            <div class="prod-emoji">🚛</div>
+            <div class="product-label">Logistics</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Delivery Packaging</div>
+            <p class="product-desc">Purpose-built packaging for transit — shock-absorbent, hygienic, and designed to minimise breakage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       WHY CHOOSE US
+  ============================================ -->
+  <section id="why" aria-label="Why choose Alisal Egg">
+    <div class="section-inner">
+      <div class="why-grid">
+
+        <div class="why-features">
+          <div class="reveal">
+            <p class="section-tag">Our Advantage</p>
+            <h2 class="section-title">Why Businesses <span>Choose Us</span></h2>
+            <p class="section-sub" style="margin-bottom:2rem;">We combine superior product quality with logistical excellence — giving you peace of mind with every order.</p>
+          </div>
+          <div class="why-feat reveal reveal-delay-1">
+            <div class="wf-icon">🌅</div>
+            <div>
+              <div class="wf-title">Fresh Daily Supply</div>
+              <p class="wf-desc">Our eggs are collected and dispatched daily, ensuring you always receive the freshest produce available in the market.</p>
+            </div>
+          </div>
+          <div class="why-feat reveal reveal-delay-2">
+            <div class="wf-icon">💰</div>
+            <div>
+              <div class="wf-title">Affordable Wholesale Pricing</div>
+              <p class="wf-desc">Competitive pricing tiers for every order size — from small businesses to large enterprise contracts, with transparent billing.</p>
+            </div>
+          </div>
+          <div class="why-feat reveal reveal-delay-3">
+            <div class="wf-icon">🌐</div>
+            <div>
+              <div class="wf-title">Trusted Distribution Network</div>
+              <p class="wf-desc">A reliable, nationwide logistics network refined over 15 years — minimising delays and maximising delivery consistency.</p>
+            </div>
+          </div>
+          <div class="why-feat reveal reveal-delay-4">
+            <div class="wf-icon">🧼</div>
+            <div>
+              <div class="wf-title">Hygienic Handling Standards</div>
+              <p class="wf-desc">All operations meet and exceed national food safety standards with regular audits and fully traceable supply chains.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-stats reveal reveal-delay-2">
+          <div class="why-stat-card">
+            <div class="wsc-number" data-count="10000">0</div>
+            <div class="wsc-label">Successful Deliveries Completed</div>
+          </div>
+          <div class="wsc-grid">
+            <div class="wsc-mini">
+              <div class="wsc-number" data-count="500">0</div>
+              <div class="wsc-label">Business Clients</div>
+            </div>
+            <div class="wsc-mini">
+              <div class="wsc-number" data-count="99">0</div>
+              <div class="wsc-label">% Satisfaction Rate</div>
+            </div>
+            <div class="wsc-mini">
+              <div class="wsc-number" data-count="15">0</div>
+              <div class="wsc-label">Years of Experience</div>
+            </div>
+            <div class="wsc-mini">
+              <div class="wsc-number" data-count="2">0</div>
+              <div class="wsc-label">States Covered</div>
+            </div>
+          </div>
+          <div style="background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);border:1px solid #EDEDE8;">
+            <p style="font-size:.88rem;color:var(--ink-lt);line-height:1.7;font-style:italic;">"We've worked with many egg suppliers, but Alisal Egg's consistency, freshness, and professionalism is unmatched."</p>
+            <div style="margin-top:1rem;display:flex;align-items:center;gap:.8rem;">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--gold));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.8rem;">MM</div>
+              <div>
+                <div style="font-size:.82rem;font-weight:700;">Michael M.</div>
+                <div style="font-size:.73rem;color:var(--gray-mid);">Procurement Director, Star Hotels</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA BAND
+  ============================================ -->
+  <section id="cta-band" aria-label="Call to action">
+    <div class="reveal">
+      <h2 class="cta-band-title">Ready to Place Your First Order?</h2>
+      <p class="cta-band-sub">Join 500+ businesses that trust Alisal Egg Global Services for their daily supply needs.</p>
+      <a href="#contact" class="btn-white">Start Your Order Today</a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TESTIMONIALS
+  ============================================ -->
+  <section id="testimonials" aria-label="Customer testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header reveal">
+        <p class="section-tag">What Clients Say</p>
+        <h2 class="section-title">Trusted by <span>Hundreds of Businesses</span></h2>
+        <p class="section-sub">Real feedback from hotels, restaurants, supermarkets, and wholesalers who rely on us every day.</p>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testi-text">Alisal Egg Global Services delivers the freshest eggs consistently every morning without fail. Very reliable and professional operation — exactly what a busy hotel kitchen needs.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RO</div>
+            <div>
+              <div class="testi-name">Rachel Okafor</div>
+              <div class="testi-role">Executive Chef, Grand Meridian Hotel</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testi-text">We switched from our previous supplier and the difference in freshness and delivery punctuality was immediately noticeable. Our customers love the quality. Highly recommended.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AB</div>
+            <div>
+              <div class="testi-name">Alhaji Bello</div>
+              <div class="testi-role">Owner, Bello Stores & Supermarket</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testi-text">The pricing is fair, the service is excellent, and the eggs are always fresh. Their team is responsive and they've never let us down in three years of working together.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">FK</div>
+            <div>
+              <div class="testi-name">Fatima Karimi</div>
+              <div class="testi-role">Procurement Manager, QuickBite Restaurants</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testi-text">As a large-scale caterer, we need a supply chain we can depend on. Alisal Egg has been that partner for us — bulk orders handled with precision, every single time.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SN</div>
+            <div>
+              <div class="testi-name">Samuel Nwosu</div>
+              <div class="testi-role">Director, Prime Catering Services</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testi-text">Fantastic company to work with. Transparent pricing, excellent packaging, and the eggs genuinely taste better than anything we'd had before. Our bakery has thrived since switching.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">LC</div>
+            <div>
+              <div class="testi-name">Lena Chen</div>
+              <div class="testi-role">Head Baker, Sunrise Artisan Bakery</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testi-text">I've been in the food business for 20 years and rarely find a supplier this dependable. Their nationwide logistics is genuinely impressive. Five stars without hesitation.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">TO</div>
+            <div>
+              <div class="testi-name">Taiwo Oladele</div>
+              <div class="testi-role">Restaurant Owner, Lagos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY
+  ============================================ -->
+  <section id="gallery" aria-label="Gallery">
+    <div class="section-inner">
+      <div class="gallery-header reveal">
+        <p class="section-tag">Behind the Brand</p>
+        <h2 class="section-title">From Farm to <span>Your Doorstep</span></h2>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gal-fallback gal-f-1" style="height:100%;min-height:440px;font-size:6rem;">🐔</div>
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Certified Poultry Farm</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gal-fallback gal-f-2" style="height:100%;font-size:4rem;">🥚</div>
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Fresh Egg Crates</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gal-fallback gal-f-3" style="height:100%;font-size:4rem;">📦</div>
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Hygienic Packaging</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gal-fallback gal-f-4" style="height:100%;font-size:4rem;">🚚</div>
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Delivery Operations</span></div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gal-fallback gal-f-5" style="height:100%;font-size:4rem;">🍳</div>
+          </div>
+          <div class="gallery-overlay"><span class="gallery-caption">Ready for Your Kitchen</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT
+  ============================================ -->
+  <section id="contact" aria-label="Contact us">
+    <div class="section-inner">
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <p class="section-tag">Get In Touch</p>
+          <h2 class="section-title">Let's Talk <span>Business</span></h2>
+          <p class="section-sub">Ready to place a bulk order or discuss a supply agreement? Our team is available 6 days a week. Reach out and we'll respond within 2 hours.</p>
+
+          <div class="contact-details">
+            <div class="cd-item">
+              <div class="cd-icon">📞</div>
+              <div>
+                <div class="cd-label">Phone</div>
+                <div class="cd-value">+234 906 051 5683 · +234 (901) 766 4144</div>
+              </div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">✉️</div>
+              <div>
+                <div class="cd-label">Email</div>
+                <div class="cd-value">alisaleggsglobalservices@gmail.com · order@alisalegg.com</div>
+              </div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">📍</div>
+              <div>
+                <div class="cd-label">Address</div>
+                <div class="cd-value">Opp. Husrashma, New Yola Market, Ciroma Road, Lamido Eid Ground Yola Town</div>
+              </div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">🕐</div>
+              <div>
+                <div class="cd-label">Business Hours</div>
+                <div class="cd-value">Mon – Sun: 6:00 AM – 7:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/09060515683" target="_blank" rel="noopener" class="whatsapp-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chat on WhatsApp
+          </a>
+
+          <div class="map-placeholder">
+            <span>📍</span> Opp. Husrashma, New Yola Market, Ciroma Road, Lamido Eid Ground Yola Town
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form reveal reveal-delay-2">
+          <h3 class="form-title">Send Us a Message</h3>
+          <div class="form-group two-col">
+            <div class="form-group">
+              <label for="f-name">Full Name *</label>
+              <input id="f-name" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="f-biz">Business Name</label>
+              <input id="f-biz" type="text" placeholder="Company / Restaurant" />
+            </div>
+          </div>
+          <div class="form-group two-col">
+            <div class="form-group">
+              <label for="f-email">Email Address *</label>
+              <input id="f-email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="f-phone">Phone Number</label>
+              <input id="f-phone" type="tel" placeholder="+1 800 000 0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-service">Service Interested In</label>
+            <select id="f-service">
+              <option value="">Select a service…</option>
+              <option>Wholesale Egg Supply</option>
+              <option>Retail Distribution</option>
+              <option>Hotel & Restaurant Supply</option>
+              <option>Supermarket Supply</option>
+              <option>Poultry Product Delivery</option>
+              <option>Nationwide Logistics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-msg">Your Message *</label>
+            <textarea id="f-msg" placeholder="Tell us about your requirements — quantity, frequency, delivery location…" required></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm(event)">Send Message →</button>
+          <div class="form-success" id="form-success">
+            ✅ Thank you! Your message has been received. We'll be in touch within 2 hours.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer id="footer" aria-label="Site footer">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <div class="footer-logo">Alisal Egg <span>Global Services</span></div>
+        <p>Your trusted wholesale egg supplier and poultry logistics partner. Delivering freshness, reliability, and quality to businesses across the nation since 2021.</p>
+        <div class="footer-social">
+          <a class="social-icon" href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="social-icon" href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-icon" href="#" aria-label="Twitter/X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="social-icon" href="#" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Wholesale Egg Supply</a></li>
+          <li><a href="#services">Retail Distribution</a></li>
+          <li><a href="#services">Hotel &amp; Restaurant Supply</a></li>
+          <li><a href="#services">Supermarket Supply</a></li>
+          <li><a href="#services">Poultry Delivery</a></li>
+          <li><a href="#services">Nationwide Logistics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with our latest supply offers and industry news.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address" aria-label="Email for newsletter" />
+          <button type="button">Subscribe</button>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <div style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:.5rem;letter-spacing:.5px;text-transform:uppercase;font-weight:600;">Certifications</div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.2rem .6rem;font-size:.7rem;color:rgba(255,255,255,.5);">CAC Certified</span>
+            <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.2rem .6rem;font-size:.7rem;color:rgba(255,255,255,.5);">ISO 22000</span>
+            <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:.2rem .6rem;font-size:.7rem;color:rgba(255,255,255,.5);">HACCP</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright &copy; AMA Global Inc. All Rights Reserved.</p>
+      <div class="badges">
+        <span class="badge-item">Fresh &amp; Certified</span>
+        <span class="badge-item">Secure Orders</span>
+        <span class="badge-item">ISO Certified</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       FLOATING BUTTONS
+  ============================================ -->
+  <a id="whatsapp-fab" href="https://wa.me/09060515683" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================ -->
+  <script>
+    /* ---------- PRELOADER ---------- */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+        // Trigger hero counter after preloader
+        animateCounters();
+      }, 2000);
+    });
+
+    /* ---------- NAVBAR ---------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    /* ---------- HAMBURGER ---------- */
+    const ham  = document.getElementById('hamburger');
+    const mmenu = document.getElementById('mobile-menu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      mmenu.classList.toggle('open');
+      mmenu.style.display = mmenu.classList.contains('open') ? 'flex' : 'none';
+    });
+    function closeMobile() {
+      ham.classList.remove('open');
+      mmenu.classList.remove('open');
+      mmenu.style.display = 'none';
+    }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ---------- COUNTER ANIMATION ---------- */
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.count);
+      const duration = 1800;
+      const start = performance.now();
+      const suffix = target >= 99 && target <= 100 ? '%' : (target >= 10000 ? '+' : (target >= 100 ? '+' : ''));
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(eased * target);
+        el.textContent = value.toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    let countersRun = false;
+    function animateCounters() {
+      if (countersRun) return;
+      countersRun = true;
+      document.querySelectorAll('[data-count]').forEach(animateCounter);
+    }
+
+    // Also trigger counters when why-section comes into view
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('[data-count]').forEach(animateCounter);
+          counterObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('#why, #hero').forEach(s => counterObserver.observe(s));
+
+    /* ---------- FORM ---------- */
+    function submitForm(e) {
+      e.preventDefault();
+      const name  = document.getElementById('f-name').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const msg   = document.getElementById('f-msg').value.trim();
+      if (!name || !email || !msg) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      document.getElementById('form-success').style.display = 'block';
+      document.querySelector('.form-submit').textContent = 'Message Sent ✓';
+      document.querySelector('.form-submit').style.background = 'var(--green-lt)';
+    }
+
+    /* ---------- SMOOTH SCROLLING FOR ANCHOR LINKS ---------- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 72;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
