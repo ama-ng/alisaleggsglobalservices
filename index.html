@@ -1988,7 +1988,7 @@
               <input id="f-name" type="text" placeholder="Your full name" required />
             </div>
             <div class="form-group">
-              <label for="f-biz">Business Name</label>
+              <label for="f-biz">Business Name*</label>
               <input id="f-biz" type="text" placeholder="Company / Restaurant" />
             </div>
           </div>
@@ -1998,12 +1998,12 @@
               <input id="f-email" type="email" placeholder="you@company.com" required />
             </div>
             <div class="form-group">
-              <label for="f-phone">Phone Number</label>
-              <input id="f-phone" type="tel" placeholder="+1 800 000 0000" />
+              <label for="f-phone">Phone Number*</label>
+              <input id="f-phone" type="tel" placeholder="+2348000000000" />
             </div>
           </div>
           <div class="form-group">
-            <label for="f-service">Service Interested In</label>
+            <label for="f-service">Service Interested In*</label>
             <select id="f-service">
               <option value="">Select a service…</option>
               <option>Wholesale Egg Supply</option>
@@ -2081,10 +2081,15 @@
       <div class="footer-newsletter">
         <h4>Newsletter</h4>
         <p>Stay updated with our latest supply offers and industry news.</p>
-        <div class="newsletter-form">
-          <input type="email" placeholder="Your email address" aria-label="Email for newsletter" />
-          <button type="button">Subscribe</button>
-        </div>
+        <form class="newsletter-form" id="newsletter-form">
+  <input type="email" id="nl-email" placeholder="Your email address" 
+    aria-label="Email for newsletter" required />
+  <button type="button" onclick="subscribeNewsletter()">Subscribe</button>
+</form>
+<div id="nl-success" style="display:none;font-size:.78rem;
+  color:#25D366;margin-top:.6rem;">
+  ✅ Subscribed successfully!
+</div>
         <div style="margin-top:1.5rem;">
           <div style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:.5rem;letter-spacing:.5px;text-transform:uppercase;font-weight:600;">Certifications</div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
@@ -2194,20 +2199,107 @@
     }, { threshold: 0.3 });
     document.querySelectorAll('#why, #hero').forEach(s => counterObserver.observe(s));
 
-    /* ---------- FORM ---------- */
-    function submitForm(e) {
-      e.preventDefault();
-      const name  = document.getElementById('f-name').value.trim();
-      const email = document.getElementById('f-email').value.trim();
-      const msg   = document.getElementById('f-msg').value.trim();
-      if (!name || !email || !msg) {
-        alert('Please fill in all required fields.');
-        return;
-      }
+    async function submitForm(e) {
+  e.preventDefault();
+
+  // Get values
+  const name     = document.getElementById('f-name').value.trim();
+  const business = document.getElementById('f-biz').value.trim();
+  const email    = document.getElementById('f-email').value.trim();
+  const phone    = document.getElementById('f-phone').value.trim();
+  const service  = document.getElementById('f-service').value;
+  const message  = document.getElementById('f-msg').value.trim();
+
+  // Validation
+  if (!name || !email || !message) {
+    alert('Please fill in all required fields (Name, Email, Message).');
+    return;
+  }
+
+  // Button loading state
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/mzdoaqjz', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'Accept': 'application/json' 
+      },
+      body: JSON.stringify({
+        'Full Name':      name,
+        'Business Name':  business,
+        'Email':          email,
+        'Phone Number':   phone,
+        'Service':        service,
+        'Message':        message
+      })
+    });
+
+    if (res.ok) {
+      // Show success message
       document.getElementById('form-success').style.display = 'block';
-      document.querySelector('.form-submit').textContent = 'Message Sent ✓';
-      document.querySelector('.form-submit').style.background = 'var(--green-lt)';
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#2A6B42';
+      btn.style.cursor = 'default';
+
+      // Clear all fields
+      document.getElementById('f-name').value    = '';
+      document.getElementById('f-biz').value     = '';
+      document.getElementById('f-email').value   = '';
+      document.getElementById('f-phone').value   = '';
+      document.getElementById('f-service').value = '';
+      document.getElementById('f-msg').value     = '';
+
+    } else {
+      throw new Error('Server error');
     }
+
+  } catch {
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again or contact us directly via WhatsApp.');
+  }
+}
+
+async function subscribeNewsletter() {
+  const email = document.getElementById('nl-email').value.trim();
+
+  if (!email) {
+    alert('Please enter your email address.');
+    return;
+  }
+
+  const btn = document.querySelector('.newsletter-form button');
+  btn.textContent = 'Subscribing…';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/mojrylbj', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ 
+        email: email,
+        type: 'Newsletter Subscription'
+      })
+    });
+
+    if (res.ok) {
+      document.getElementById('nl-success').style.display = 'block';
+      document.getElementById('nl-email').value = '';
+      btn.textContent = 'Subscribed ✓';
+      btn.style.background = '#2A6B42';
+    } else {
+      throw new Error('Failed');
+    }
+  } catch {
+    btn.textContent = 'Subscribe';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again.');
+  }
+}
 
     /* ---------- SMOOTH SCROLLING FOR ANCHOR LINKS ---------- */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
